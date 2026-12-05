@@ -1,8 +1,10 @@
 package ticketfix.notificacion;
+
 public enum Canal {
     EMAIL(new NotificacionEmail()),
     SMS(new NotificacionSMS()),
-    WHATSAPP(new NotificacionWhatsApp());
+    WHATSAPP(new NotificacionWhatsApp()),
+    TELEGRAM(new NotificacionTelegram());
 
     private final EstrategiaNotificacion estrategia;
 
