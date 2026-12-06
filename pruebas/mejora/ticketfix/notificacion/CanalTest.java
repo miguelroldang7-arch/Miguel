@@ -27,7 +27,8 @@ public class CanalTest {
         assertTrue(Canal.EMAIL.estrategia() instanceof NotificacionEmail);
         assertTrue(Canal.SMS.estrategia() instanceof NotificacionSMS);
         assertTrue(Canal.WHATSAPP.estrategia() instanceof NotificacionWhatsApp);
-        assertEquals(3, Canal.values().length);
+        assertTrue(Canal.TELEGRAM.estrategia() instanceof NotificacionTelegram);
+        assertEquals(4, Canal.values().length);
     }
 
     @Test
@@ -39,6 +40,14 @@ public class CanalTest {
 
         assertEquals("Enviando SMS: Aviso de prueba.\n", conClases);
         assertEquals(conClases, conCanal);
+
+        String conClasesTelegram = capturarConsola(() ->
+            new NotificadorTicket(new NotificacionTelegram()).notificar("Aviso de prueba."));
+        String conCanalTelegram = capturarConsola(() ->
+            NotificadorTicket.porCanal(Canal.TELEGRAM).notificar("Aviso de prueba."));
+
+        assertEquals("Enviando TELEGRAM: Aviso de prueba.\n", conClasesTelegram);
+        assertEquals(conClasesTelegram, conCanalTelegram);
     }
 
     @Test
@@ -52,7 +61,7 @@ public class CanalTest {
         });
 
         assertEquals("Enviando EMAIL: Ticket #16 en progreso.\n"
-                   + "Enviando WhatsApp: Ticket #16 resuelto.\n", salida);
+                + "Enviando Whatsapp: Ticket #16 resuelto.\n", salida);
     }
 
     @Test
