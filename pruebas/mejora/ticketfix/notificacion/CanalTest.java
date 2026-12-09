@@ -61,7 +61,7 @@ public class CanalTest {
         });
 
         assertEquals("Enviando EMAIL: Ticket #16 en progreso.\n"
-                + "Enviando Whatsapp: Ticket #16 resuelto.\n", salida);
+                + "Enviando WhatsApp: Ticket #16 resuelto.\n", salida);
     }
 
     @Test
