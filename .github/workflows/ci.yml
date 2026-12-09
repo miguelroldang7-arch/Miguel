@@ -24,8 +24,9 @@ jobs:
       - name: 1. Integracion - descargar JUnit 4 y Hamcrest
         run: |
           mkdir -p lib
-          curl -sL https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar -o lib/junit-4.13.2.jar
-          curl -sL https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar -o lib/hamcrest-core-1.3.jar
+          curl -fSL --retry 3 --retry-delay 2 https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar -o lib/junit-4.13.2.jar
+          curl -fSL --retry 3 --retry-delay 2 https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar -o lib/hamcrest-core-1.3.jar
+          ls -lh lib/
 
       - name: 2. Validacion - compilar codigo y pruebas
         run: |
