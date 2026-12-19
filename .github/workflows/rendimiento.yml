@@ -1,0 +1,62 @@
+name: Monitoreo de rendimiento
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "pruebas/rendimiento/**"
+      - ".github/workflows/rendimiento.yml"
+
+jobs:
+  monitoreo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 3. Compilar modulo y monitor
+        run: |
+          mkdir -p out resultados
+          javac -encoding UTF-8 -d out ticketfix/notificacion/*.java pruebas/rendimiento/ticketfix/notificacion/*.java
+
+      - name: 4. Medir version ANTES (salida sin buffer)
+        run: java -cp out ticketfix.notificacion.MonitorRendimiento antes 20000 > resultados/salida_antes.txt 2> resultados/informe_antes.txt
+
+      - name: 5. Medir version DESPUES (salida con buffer)
+        run: java -cp out ticketfix.notificacion.MonitorRendimiento despues 20000 > resultados/salida_despues.txt 2> resultados/informe_despues.txt
+
+      - name: 6. Verificar que no se pierden notificaciones
+        run: |
+          a=$(wc -l < resultados/salida_antes.txt)
+          d=$(wc -l < resultados/salida_despues.txt)
+          echo "Lineas antes: $a | Lineas despues: $d"
+          test "$a" -eq "$d"
+
+      - name: 7. Resumen del monitoreo
+        if: always()
+        run: |
+          echo "## Monitoreo de rendimiento de TicketFix" >> "$GITHUB_STEP_SUMMARY"
+          echo "### ANTES" >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          cat resultados/informe_antes.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo "### DESPUES" >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          cat resultados/informe_despues.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 8. Guardar informes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-rendimiento
+          path: |
+            resultados/informe_antes.txt
+            resultados/informe_despues.txt
