@@ -34,7 +34,13 @@ Arquitectura por capas (presentación, lógica de negocio y datos) combinada con
 GitHub (repositorio y control de versiones), GitHub Projects (tablero Scrumban), GitHub Issues (seguimiento de requisitos y tareas), Visual Paradigm Online (diagramas UML y de componentes).
 
 ## Estado actual del proyecto
-Etapa de análisis, modelado y diseño completada. Desarrollo del backend en curso (versión 0.2.0).
+
+Versión 1.2.0. El módulo de notificaciones (Java) está implementado con el patrón Strategy y cuatro canales (correo, SMS, WhatsApp y Telegram). Incluye pruebas automatizadas con JUnit, integración continua con GitHub Actions y monitoreo de rendimiento.
+
+### Cómo ejecutar
+1. Compilar: javac -d out ticketfix/notificacion/*.java
+2. Ejecutar: java -cp out ticketfix.notificacion.MainNotificacion
+3. Las pruebas se ejecutan automáticamente en cada push y pull request (flujo CI TicketFix).
 
 ## Documentación técnica
 Ver los documentos del repositorio con requisitos, modelado UML, arquitectura, gestión del proyecto y comunicación.
