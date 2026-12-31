@@ -1,8 +1,4 @@
-# Carpeta `sin_correccion`
+# Versión sin corrección
 
-Esta carpeta conserva evidencias y pruebas de referencia del estado anterior al cierre de **TicketFix** (`v1.2.0`), por lo que **no** se modifica como parte de las correcciones activas.
-
-## Estado actual
-- **Pruebas vigentes y CI:** `pruebas/ticketfix/notificacion/` y `pruebas/mejora/ticketfix/notificacion/` (incluyendo `FallaCanalTest.java` ejecutado en `.github/workflows/ci.yml`).
-- **Monitoreo de rendimiento:** `pruebas/rendimiento/ticketfix/notificacion/MonitorRendimiento.java` (ejecuta `NotificadorTicket.porCanal(...)` sobre los cuatro canales).
-- **Rama de cierre:** `feature/cierre-pendientes` (protegiendo `main` mediante `proteger-main`).
+Esta carpeta conserva la versión del módulo usada en la unidad de pruebas antes de aplicar las correcciones.
+Posteriormente se agregaron los métodos porCanal y setCanal en el commit af98b51 ("fix: agregar porCanal y setCanal en NotificadorTicket sin_correccion"), únicamente para que esta versión compilara junto con CanalTest. Las validaciones de mensaje y estrategia nulos siguen sin corregirse en esta carpeta, porque su propósito es servir de referencia del estado "antes".
