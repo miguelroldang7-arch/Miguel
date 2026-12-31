@@ -1,6 +1,7 @@
 package ticketfix.notificacion;
 
 import java.io.PrintStream;
+import java.util.Arrays;
 
 public class MonitorRendimiento {
     private static final int REPETICIONES = 5;
@@ -12,27 +13,45 @@ public class MonitorRendimiento {
         PrintStream original = System.out;
 
         if (modo.equals("despues")) {
-            // Optimizacion: salida con buffer para envios masivos.
             ConfiguracionSalida.usarSalidaConBuffer();
         }
 
-        long inicio = System.nanoTime();
+        Canal[] canales = Canal.values();
+        ejecutar(canales, 2000, new long[1]);
+
+        long[] tiempos = new long[REPETICIONES];
+        long errores = 0;
         for (int r = 0; r < REPETICIONES; r++) {
-            for (int i = 0; i < cantidad; i++) {
-                System.out.println("Notificacion #" + i + " - lote " + r);
+            long[] err = new long[1];
+            long inicio = System.nanoTime();
+            ejecutar(canales, cantidad, err);
+            tiempos[r] = System.nanoTime() - inicio;
+            errores += err[0];
+        }
+        ConfiguracionSalida.vaciar();
+
+        Arrays.sort(tiempos);
+        long mediana = tiempos[REPETICIONES / 2];
+        double ms = mediana / 1e6;
+        double usPorNotif = mediana / 1e3 / cantidad;
+        double porSegundo = cantidad / (mediana / 1e9);
+
+        informe.printf("Modo: %s | Notificaciones por ronda: %d | Rondas: %d | "
+            + "Tiempo por ronda (mediana): %.2f ms | Por notificacion: %.2f us | "
+            + "Rendimiento: %.0f notif/s | Errores: %d%n",
+            modo, cantidad, REPETICIONES, ms, usPorNotif, porSegundo, errores);
+
+        System.setOut(original);
+    }
+
+    private static void ejecutar(Canal[] canales, int cantidad, long[] errores) {
+        for (int i = 0; i < cantidad; i++) {
+            try {
+                NotificadorTicket.porCanal(canales[i % canales.length])
+                    .notificar("Ticket #" + i + " actualizado");
+            } catch (RuntimeException e) {
+                errores[0]++;
             }
-        }
-        if (modo.equals("despues")) {
-            ConfiguracionSalida.vaciar();
-        }
-        long fin = System.nanoTime();
-
-        double ms = (fin - inicio) / 1_000_000.0;
-        informe.printf("Modo: %s | Repeticiones: %d | Cantidad: %d | Tiempo total: %.2f ms%n",
-            modo, REPETICIONES, cantidad, ms);
-
-        if (modo.equals("despues")) {
-            System.setOut(original);
         }
     }
 }
