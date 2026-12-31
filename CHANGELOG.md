@@ -2,6 +2,12 @@
 
 Todas las modificaciones notables de este proyecto serán documentadas en este archivo.
 
+## [1.2.1] - 2026-12-31
+### Agregado
+- Pruebas de falla del canal y de mensajes grandes (FallaCanalTest); el flujo CI ejecuta ahora 12 pruebas.
+- Monitor de rendimiento que usa el notificador completo con los cuatro canales y la mediana de cinco rondas.
+- Guion de demostración (docs/GUION_DEMOSTRACION.md) y aclaración de la carpeta sin_correccion.
+
 ## [1.2.0] - 2026-12-29
 ### Agregado
 - Canal Telegram (NotificacionTelegram) y enum Canal con porCanal y setCanal.
